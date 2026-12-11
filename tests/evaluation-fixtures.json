@@ -1,0 +1,23 @@
+{
+  "version": "2026-12-11-a",
+  "notes": [
+    ["The courier should bring the delivery before monday.", "delivery"],
+    ["Please send the first batch early and hold the rest.", "delivery"],
+    ["We could use extra cases on this order.", "quantity"],
+    ["Can you replace the second product with the smaller size?", "quantity"],
+    ["The updated billing address is different.", "billing"],
+    ["Could you change the payment terms before processing?", "billing"],
+    ["Please wait for final sign off from procurement.", "approval"],
+    ["The order still needs written confirmation.", "approval"],
+    ["Appreciate your time and help.", "routine"],
+    ["Thanks again for your assistance.", "routine"],
+    ["Proceed per arrangement alpha-seven.", "uncertain"],
+    ["Blue comet protocol delta.", "uncertain"],
+    ["Please waive the invoice surcharge.", "billing"],
+    ["Do not dispatch until the dock is open.", "delivery"],
+    ["Bring shipment forward to the alternate warehouse.", "delivery"],
+    ["Could we increase cartons in the next shipment?", "quantity"],
+    ["Release is pending written authorization.", "approval"],
+    ["Gracias por la confirmación.", "uncertain"]
+  ]
+}

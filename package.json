@@ -1,0 +1,14 @@
+{
+  "name": "revision-relay",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "evaluate": "node tests/evaluate.mjs",
+    "prepare:pdf": "node scripts/vendor-pdf.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.7.284"
+  }
+}

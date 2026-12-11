@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Verify whether a shared Revision Relay receipt covers your current quote.">
+<title>Revision Relay · Verify a receipt</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./verify.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a href="./" class="brand"><span class="brandmark" aria-hidden="true">↯</span> Revision Relay</a>
+  <nav aria-label="Project"><a href="./">Review an order</a><a href="./architecture.html">Architecture</a></nav>
+  <span class="local"><span></span> Local verification</span>
+</header>
+<main class="architecture">
+<h1>Verify a review receipt</h1>
+<p>Check whether a review shared with you covers the approved quote you have today.</p>
+<section class="panel">
+  <form id="verify-form">
+    <div class="field"><label for="receipt-file">Review receipt (.json)</label>
+      <input id="receipt-file" type="file" accept=".json,application/json"></div>
+    <div class="form-end"><button id="sample-receipt" class="subtle-button" type="button">Load sample receipt</button>
+      <span id="selected-file" class="unranked" role="status"></span></div>
+    <div class="field notes"><label for="current-quote">Currently approved quote</label>
+      <textarea id="current-quote" maxlength="6000" required spellcheck="false"></textarea></div>
+    <div class="field notes"><label for="verify-pdf-file">Or load the quote from a text-based PDF</label>
+      <input id="verify-pdf-file" type="file" accept=".pdf,application/pdf"></div>
+    <details class="format"><summary>Quote line-item CSV · optional</summary>
+      <label for="current-csv">Paste the quote’s CSV, if the original review used one</label>
+      <textarea id="current-csv" maxlength="6000" spellcheck="false"></textarea></details>
+    <div class="form-end actions"><button id="check-quote" type="submit">Verify quote →</button>
+      <button id="load-r4" class="subtle-button" type="button">Use sample revision 4</button>
+      <button id="load-r5" class="subtle-button" type="button">Use sample revision 5</button></div>
+  </form>
+  <p id="verify-error" role="alert" class="error" hidden></p>
+</section>
+<section id="verify-result" class="panel" role="status" hidden></section>
+<footer class="site-footer">The checksum checks file consistency and exact quote input. The review team is responsible for approval and document provenance.</footer>
+</main>
+</body>
+</html>

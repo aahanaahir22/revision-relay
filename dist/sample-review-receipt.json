@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "key": "efd4d986981535c5a081112072b8c2af97dee9dc08cdaae6040bfe049193a480",
+  "decision": "ready",
+  "reviewedAt": "2026-12-11T10:42:51.460Z",
+  "model": "relay-semantic/2.0",
+  "policy": "relay-policy/3.0",
+  "documentFingerprints": {
+    "quote": "0d26e405fede6fac14ee6b105e6061593c33118e2c365826caf7d9dc6b2f2a4d",
+    "order": "099667f33d83f6226f3f1d71f3241ff676910ec9e14647abd2e5f16cdc248788",
+    "notes": "b715e8b4f6a8791ccc525f81029eb37df80e334962714d6e83540ec7ef0c16d9"
+  },
+  "findings": [
+    {
+      "code": "buyer-delivery",
+      "level": "review",
+      "resolved": true,
+      "evidence": [
+        {
+          "document": "Buyer notes",
+          "version": "b715e8b4f6a8791ccc525f81029eb37df80e334962714d6e83540ec7ef0c16d9",
+          "location": "Line 2, column 1"
+        }
+      ]
+    }
+  ],
+  "freshness": "current",
+  "receiptVersion": 1,
+  "integrity": {
+    "algorithm": "SHA-256",
+    "digest": "ee46785fa1280008142d34f7367c59fba6e7d35a268a7dbe03053173d35ffa28"
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision Relay · Architecture</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar"><a href="./" class="brand"><span class="brandmark" aria-hidden="true">↯</span> Revision Relay</a><nav aria-label="Project"><a href="./">Open the demo</a><a href="./verify.html">Verify a receipt</a></nav></header>
+<main class="architecture">
+<h1>Architecture and source</h1>
+<p>Each review runs in a browser worker. A document change creates a new case state and supersedes the earlier decision. The evidence and prior review stay inspectable.</p>
+<section class="panel">
+<h2>Bounded review workflow</h2>
+<ol>
+<li><strong>Intake and revision.</strong> Register document fingerprints. Resolve conflicts between known versions of the same quote.</li>
+<li><strong>Read both documents.</strong> Extract facts into an exact currency and quantity representation. Keep text lines or CSV rows as evidence.</li>
+<li><strong>Route buyer instructions.</strong> A compact word and character model complements the original Naive Bayes classifier. Conflicting signals abstain.</li>
+<li><strong>Reconcile and propose.</strong> Compare the agreed terms and construct a source-grounded correction checklist. Hypothetical previews run the same checks using an unsaved in-memory PO.</li>
+<li><strong>Decide and save.</strong> Structured mismatches hold the order. Evidence and uncertainty route to a reviewer. IndexedDB stores case events and outcomes with current document fingerprints.</li>
+</ol>
+<p>Confirmations must match the order, quote revision, and, for warehouse conditions, delivery date. The verifier compares a redacted receipt with the recipient’s current quote; a match only establishes input consistency.</p>
+<p>Reviewer confirmations are recorded as assertions. A new quote or PO supersedes existing confirmations and decisions. A run is bound to its exact inputs, model and policy. Retry recovers the same run key. The review never performs a fulfilment action.</p>
+</section>
+<section class="panel" id="evaluation">
+<h2>Reproduce the evaluation</h2>
+<p>From the unzipped source directory, start the app with <code>npm ci --omit=optional &amp;&amp; npm run prepare:pdf</code> then serve <code>dist</code> with <code>python3 -m http.server 8080 --directory dist</code>. In a second terminal run <code>npm test</code> and <code>npm run evaluate</code>.</p>
+<p>On the included synthetic order scenarios, the upgraded workflow matched 15 of 15 expected decisions. The previous workflow matched 14 of 15 and totals-only matched 8 of 15. The upgraded note router matched 17 of 18 independently written labels and abstained on four. These figures describe the included examples. The raw counts, disagreements, latency and test corpus are downloadable.</p>
+<div class="downloads"><a class="subtle-button" href="./revision-relay-source.zip" download>Download source</a>
+<a class="subtle-button" href="./evaluation.json" download>Download evaluation</a>
+<a class="subtle-button" href="https://github.com/aahanaahir22/revision-relay">GitHub repository</a></div>
+</section>
+<section class="panel" id="walkthrough">
+<h2>Technical walkthrough</h2>
+<video controls playsinline preload="none" width="854" poster="./revision-relay-cover.png" aria-label="Captioned walkthrough of Revision Relay"><source src="./revision-relay-live-walkthrough.mp4" type="video/mp4">Download the MP4 to watch the walkthrough.</video>
+<div class="downloads"><a class="subtle-button" href="./revision-relay-live-walkthrough.mp4" download>Download walkthrough</a><a class="subtle-button" href="./revision-relay-captions.vtt" download>Download captions</a></div>
+<p>Start with “The $5,000 order that should never ship.” Run the review, preview the correction, add the corrected PO, record the supplied confirmation, then add revision 5.</p>
+<p><a href="./revision-relay-cover.png" download>Download the Devpost cover</a>.</p>
+<p>The Recovery drill stops the real worker at the intake checkpoint. Retry it and inspect the trace.</p>
+</section>
+<section class="panel">
+<h2>Scope and disclosure</h2>
+<p>Plain text, CSV line items, and selectable-text PDFs are supported. Scanned or unsupported layouts go to manual review. No ERP approval is verified. Customer inputs are processed locally, redacted exports are the default, and records can be cleared from the browser.</p>
+<p>The project was built during the December 2026 Zyrelyx build window. Third-party component: <a href="https://github.com/mozilla/pdf.js">Mozilla PDF.js</a> 5.7.284, <a href="./vendor/PDFJS-LICENSE.txt">Apache-2.0 license</a>.</p>
+</section>
+</main>
+</body>
+</html>

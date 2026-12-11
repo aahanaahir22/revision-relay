@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check a purchase order against the approved quote, then verify what clears the hold.">
+  <title>Revision Relay · Order review</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./" class="brand"><span class="brandmark" aria-hidden="true">↯</span> Revision Relay</a>
+    <nav aria-label="Project">
+      <a href="./verify.html">Verify a receipt</a><a href="./architecture.html">Architecture</a><a href="./revision-relay-source.zip" download>Source</a>
+      <a href="./architecture.html#evaluation">Evaluation</a><a href="./architecture.html#walkthrough">Video</a>
+    </nav>
+    <span class="local"><span></span> Local processing</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">PURCHASE ORDER REVIEW</p>
+        <h1>The $5,000 order<br>that should never ship.</h1>
+        <p>Two matching totals can hide different orders. See what needs to change, and what happens when a new quote makes yesterday’s review stale.</p>
+      </div>
+      <div class="sample-control">
+        <label for="scenario">Open a case</label>
+        <select id="scenario" disabled></select>
+        <p id="scenario-description"></p>
+      </div>
+    </section>
+
+    <section class="panel guidance" aria-label="Guided review">
+      <div class="guided-head"><div><h2 id="guide-title">Signature case</h2>
+        <p id="guide-detail">Synthetic sample documents</p></div>
+        <button id="reset-case" type="button" class="subtle-button" disabled>Reset case</button></div>
+      <ol id="guided-steps" aria-label="Case stages"></ol>
+      <p id="run-status" role="status" aria-live="polite"></p>
+      <p id="run-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel inputs" id="documents" aria-labelledby="input-title">
+        <div class="panel-head"><h2 id="input-title">Document evidence</h2><span id="quote-edition"></span></div>
+        <form id="audit-form">
+          <div class="document-grid">
+            <div class="field"><label for="quote"><span class="chip quote-chip">Q</span> Approved quote</label><textarea required id="quote" maxlength="6000" spellcheck="false"></textarea></div>
+            <div class="field"><label for="order"><span class="chip order-chip">PO</span> Purchase order</label><textarea required id="order" maxlength="6000" spellcheck="false"></textarea></div>
+          </div>
+          <details class="format" id="pdf-details"><summary>Import text-based PDFs</summary>
+            <p>Upload a quote or PO with selectable text. Review the extracted fields below the file controls. Editing extracted text clears its PDF page references.</p>
+            <div class="document-grid">
+              <div class="field"><label for="quote-pdf-file">Quote PDF</label><input id="quote-pdf-file" type="file" accept=".pdf,application/pdf"><a href="./samples/approved-quote.pdf" download>Sample quote PDF</a></div>
+              <div class="field"><label for="order-pdf-file">Purchase order PDF</label><input id="order-pdf-file" type="file" accept=".pdf,application/pdf"><a href="./samples/purchase-order.pdf" download>Sample PO PDF</a></div>
+            </div>
+            <p id="pdf-status" aria-live="polite"></p>
+          </details>
+          <div class="field notes"><label for="notes">Buyer notes <span>Optional</span></label><textarea id="notes" maxlength="6000" spellcheck="false" placeholder="Paste the buyer’s instructions here"></textarea></div>
+          <details class="format" id="csv-details"><summary>Use CSV line items</summary>
+            <p><a href="./line-items-template.csv" download>Download the CSV template</a>. In the documents above, keep the header fields and remove the Item lines when supplying CSV. Supported units are EA, CASE, BOX, PACK, and PALLET.</p>
+            <div class="document-grid"><div class="field"><label for="quote-csv">Quote CSV</label><input id="quote-csv-file" type="file" accept=".csv,text/csv" aria-label="Upload quote CSV"><textarea id="quote-csv" maxlength="6000" spellcheck="false"></textarea></div>
+              <div class="field"><label for="order-csv">PO CSV</label><input id="order-csv-file" type="file" accept=".csv,text/csv" aria-label="Upload PO CSV"><textarea id="order-csv" maxlength="6000" spellcheck="false"></textarea></div></div>
+            <p>Use the text format for field headers. Scanned PDFs, multiline CSV cells, and unsupported units need manual review.</p>
+          </details>
+          <details class="format" id="evidence-details"><summary>Open selected evidence</summary><pre id="evidence-view">Choose a source link from a finding.</pre></details>
+          <div class="form-end"><button id="run" type="submit" disabled>Run order review <span aria-hidden="true">→</span></button>
+            <button id="drill" class="subtle-button" type="button" hidden>Interrupt review at intake</button></div>
+        </form>
+      </section>
+
+      <section class="panel outcome" aria-labelledby="outcome-title">
+        <div class="panel-head"><h2 id="outcome-title">Decision and next action</h2><span id="outcome-edition"></span></div>
+        <p id="empty" class="empty">Run a review to compare current documents and inspect the evidence.</p>
+        <div id="result" hidden>
+          <div id="decision" class="decision"></div>
+          <div id="totals" class="totals"></div>
+          <div id="findings" class="findings"></div>
+          <div class="form-end actions" id="result-actions">
+            <button id="preview" class="subtle-button" type="button" hidden>Preview correction</button>
+            <button id="copy-draft" class="subtle-button" type="button" hidden>Copy correction draft</button>
+            <button id="apply-po" class="subtle-button" type="button" hidden>Add corrected sample PO</button>
+            <button id="test-stale-confirmation" class="subtle-button" type="button" hidden>Check reply for revision 3</button>
+            <button id="record-sample" class="subtle-button" type="button" hidden>Record sample confirmation</button>
+            <button id="approve-next" class="subtle-button" type="button" hidden>Add approved revision 5</button>
+          </div>
+          <div id="hypothetical" class="preview-note" hidden></div>
+          <div id="confirmation-checks" class="preview-note" role="status" hidden></div>
+          <textarea id="draft" readonly hidden aria-label="Correction message draft"></textarea>
+          <div class="form-end actions"><button id="export" class="subtle-button" type="button">Export review receipt</button>
+            <label class="raw-toggle"><input id="raw-toggle" type="checkbox"> Include raw evidence</label></div>
+        </div>
+        <details id="trace" hidden><summary>Execution trace <span id="trace-time"></span></summary><ol id="steps"></ol></details>
+      </section>
+    </div>
+
+    <section class="panel history" id="audit-history" aria-labelledby="history-title">
+      <div class="panel-head"><h2 id="history-title">Case timeline</h2><button id="clear" class="subtle-button" type="button">Clear local records</button></div>
+      <p id="history-caption"></p>
+      <div class="timeline-grid">
+        <div><h3>Review history</h3><ul id="history"></ul></div>
+        <div><h3>Case events</h3><ol id="events"></ol></div>
+      </div>
+    </section>
+    <footer class="site-footer"><a href="./architecture.html">Architecture and source code</a> · <a href="./verify.html">Verify a receipt</a></footer>
+  </main>
+</body>
+</html>

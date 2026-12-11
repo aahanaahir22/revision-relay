@@ -1,0 +1,272 @@
+{
+  "corpus": "2026-12-11-a",
+  "data": "Synthetic authored document fixtures and independently authored note phrases",
+  "routing": {
+    "totals": {
+      "matched": 8,
+      "total": 15,
+      "incorrectReady": 7,
+      "unnecessaryHold": 0
+    },
+    "baseline": {
+      "matched": 14,
+      "total": 15,
+      "incorrectReady": 1,
+      "unnecessaryHold": 0
+    },
+    "upgraded": {
+      "matched": 15,
+      "total": 15,
+      "incorrectReady": 0,
+      "unnecessaryHold": 0
+    }
+  },
+  "routes": [
+    {
+      "id": "same-total",
+      "expected": "hold",
+      "totals": "ready",
+      "baseline": "hold",
+      "upgraded": "hold"
+    },
+    {
+      "id": "clean",
+      "expected": "ready",
+      "totals": "ready",
+      "baseline": "ready",
+      "upgraded": "ready"
+    },
+    {
+      "id": "terms",
+      "expected": "review",
+      "totals": "ready",
+      "baseline": "review",
+      "upgraded": "review"
+    },
+    {
+      "id": "missing",
+      "expected": "review",
+      "totals": "review",
+      "baseline": "review",
+      "upgraded": "review"
+    },
+    {
+      "id": "unknown",
+      "expected": "review",
+      "totals": "ready",
+      "baseline": "review",
+      "upgraded": "review"
+    },
+    {
+      "id": "currency",
+      "expected": "hold",
+      "totals": "hold",
+      "baseline": "hold",
+      "upgraded": "hold"
+    },
+    {
+      "id": "price",
+      "expected": "hold",
+      "totals": "hold",
+      "baseline": "hold",
+      "upgraded": "hold"
+    },
+    {
+      "id": "duplicate",
+      "expected": "review",
+      "totals": "review",
+      "baseline": "review",
+      "upgraded": "review"
+    },
+    {
+      "id": "date",
+      "expected": "hold",
+      "totals": "ready",
+      "baseline": "hold",
+      "upgraded": "hold"
+    },
+    {
+      "id": "missing-line",
+      "expected": "hold",
+      "totals": "hold",
+      "baseline": "hold",
+      "upgraded": "hold"
+    },
+    {
+      "id": "billing",
+      "expected": "review",
+      "totals": "ready",
+      "baseline": "review",
+      "upgraded": "review"
+    },
+    {
+      "id": "date-invalid",
+      "expected": "review",
+      "totals": "review",
+      "baseline": "review",
+      "upgraded": "review"
+    },
+    {
+      "id": "reordered",
+      "expected": "ready",
+      "totals": "ready",
+      "baseline": "ready",
+      "upgraded": "ready"
+    },
+    {
+      "id": "quantity",
+      "expected": "review",
+      "totals": "ready",
+      "baseline": "review",
+      "upgraded": "review"
+    },
+    {
+      "id": "late-approved-revision",
+      "expected": "hold",
+      "totals": "ready",
+      "baseline": "ready",
+      "upgraded": "hold"
+    }
+  ],
+  "notes": {
+    "baseline": {
+      "matched": 15,
+      "abstentions": 5,
+      "total": 18
+    },
+    "upgraded": {
+      "matched": 17,
+      "abstentions": 4,
+      "total": 18
+    }
+  },
+  "noteLabels": [
+    {
+      "text": "The courier should bring the delivery before monday.",
+      "expected": "delivery",
+      "baseline": "delivery",
+      "upgraded": "delivery"
+    },
+    {
+      "text": "Please send the first batch early and hold the rest.",
+      "expected": "delivery",
+      "baseline": "delivery",
+      "upgraded": "delivery"
+    },
+    {
+      "text": "We could use extra cases on this order.",
+      "expected": "quantity",
+      "baseline": "uncertain",
+      "upgraded": "quantity"
+    },
+    {
+      "text": "Can you replace the second product with the smaller size?",
+      "expected": "quantity",
+      "baseline": "quantity",
+      "upgraded": "quantity"
+    },
+    {
+      "text": "The updated billing address is different.",
+      "expected": "billing",
+      "baseline": "billing",
+      "upgraded": "billing"
+    },
+    {
+      "text": "Could you change the payment terms before processing?",
+      "expected": "billing",
+      "baseline": "billing",
+      "upgraded": "billing"
+    },
+    {
+      "text": "Please wait for final sign off from procurement.",
+      "expected": "approval",
+      "baseline": "approval",
+      "upgraded": "approval"
+    },
+    {
+      "text": "The order still needs written confirmation.",
+      "expected": "approval",
+      "baseline": "approval",
+      "upgraded": "approval"
+    },
+    {
+      "text": "Appreciate your time and help.",
+      "expected": "routine",
+      "baseline": "routine",
+      "upgraded": "routine"
+    },
+    {
+      "text": "Thanks again for your assistance.",
+      "expected": "routine",
+      "baseline": "routine",
+      "upgraded": "routine"
+    },
+    {
+      "text": "Proceed per arrangement alpha-seven.",
+      "expected": "uncertain",
+      "baseline": "uncertain",
+      "upgraded": "uncertain"
+    },
+    {
+      "text": "Blue comet protocol delta.",
+      "expected": "uncertain",
+      "baseline": "uncertain",
+      "upgraded": "uncertain"
+    },
+    {
+      "text": "Please waive the invoice surcharge.",
+      "expected": "billing",
+      "baseline": "billing",
+      "upgraded": "billing"
+    },
+    {
+      "text": "Do not dispatch until the dock is open.",
+      "expected": "delivery",
+      "baseline": "approval",
+      "upgraded": "uncertain"
+    },
+    {
+      "text": "Bring shipment forward to the alternate warehouse.",
+      "expected": "delivery",
+      "baseline": "delivery",
+      "upgraded": "delivery"
+    },
+    {
+      "text": "Could we increase cartons in the next shipment?",
+      "expected": "quantity",
+      "baseline": "uncertain",
+      "upgraded": "quantity"
+    },
+    {
+      "text": "Release is pending written authorization.",
+      "expected": "approval",
+      "baseline": "approval",
+      "upgraded": "approval"
+    },
+    {
+      "text": "Gracias por la confirmación.",
+      "expected": "uncertain",
+      "baseline": "uncertain",
+      "upgraded": "uncertain"
+    }
+  ],
+  "evidence": {
+    "valid": 26,
+    "total": 26
+  },
+  "lifecycle": {
+    "staleReopened": true,
+    "retryProducesOneResult": true
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "warmEngine": {
+      "samples": 420,
+      "p95Ms": 0.251
+    },
+    "coldProcessAndEngine": {
+      "samples": 5,
+      "p95Ms": 203.05
+    }
+  }
+}
