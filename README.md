@@ -2,7 +2,7 @@
 
 **A correct order can become stale before it ships.** Revision Relay compares buyer purchase orders with an approved quote, checks whether confirmations refer to that exact order and revision, and gives the next team a receipt it can verify against its own copy of the quote.
 
-[Live demo](https://revision-relay.cottonpastry64.chatgpt.site/) · [Verify a receipt](https://revision-relay.cottonpastry64.chatgpt.site/verify) · [Architecture and walkthrough](https://revision-relay.cottonpastry64.chatgpt.site/architecture)
+[Live demo](https://revision-relay.vercel.app/) · [Verify a receipt](https://revision-relay.vercel.app/verify) · [Architecture and walkthrough](https://revision-relay.vercel.app/architecture)
 
 ## Try the $5,000 case
 
