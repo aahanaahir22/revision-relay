@@ -7,10 +7,10 @@ A correct order can become stale before it ships. Revision Relay checks quotes, 
 JavaScript, Web Workers, IndexedDB, PDF.js, Naive Bayes, HTML, CSS, Node.js
 
 **Try it out**  
-- https://revision-relay.cottonpastry64.chatgpt.site/
-- https://revision-relay.cottonpastry64.chatgpt.site/verify
+- https://revision-relay.vercel.app/
+- https://revision-relay.vercel.app/verify
 - https://github.com/aahanaahir22/revision-relay
-- https://revision-relay.cottonpastry64.chatgpt.site/architecture#walkthrough
+- https://revision-relay.vercel.app/architecture#walkthrough
 
 ## Inspiration
 
